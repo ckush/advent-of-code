@@ -19,11 +19,12 @@ def check_square(x,y,size_x,size_y):
 
 for y, line in enumerate(input):
     for x, char in enumerate(line):
-        size_x, size_y = 1, 0
-        while (x+size_x)<X and (y+size_x)<Y:
-            for size_y in range(-size_x,size_x):
-                res += check_square(x,y,size_x,size_y)
-            size_x += 1
+        if input[y][x] == '#':
+            size_x, size_y = 1, 0
+            while (x+size_x)<X and (y+size_x)<Y:
+                for size_y in range(-size_x,size_x):
+                    res += check_square(x,y,size_x,size_y)
+                size_x += 1
 
 print(res)
 
